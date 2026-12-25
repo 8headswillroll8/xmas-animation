@@ -3,27 +3,30 @@ import { drawStitch } from "../utils/drawStitch";
 import { STEP_X, STEP_Y, STITCH_SCALE } from "../config/knitConfig";
 
 const CANDLE_PATTERN = [
-  "....F....",
-  "...FFF...",
-  "...FFF...",
-  "..FFFFF..",
-  "..FFFFF..",
-  "...FFF...",
-  "....F....",
-  "..CCCCC..",
-  "..CCCCC..",
-  "..CCCCC..",
-  "..CCCCC..",
-  "..CCCCC..",
-  "..CCCCC..",
-  "..CCCCC..",
-  "..CCCCC..",
-  "..CCCCC..",
-  "..CCCCC..",
-  "..CCCCC..",
-  "..CCCCC..",
-  "CCCCCCCCC",
-  ".CCCCCCC.",
+  "................F................",
+  "...............FFF...............",
+  "...............FFF...............",
+  "..............FFFFF..............",
+  "..............FFFFF..............",
+  "..............FFFFF..............",
+  "...............FFF...............",
+  "................F................",
+  "..............CCCCC..............",
+  "..............CCCCC..............",
+  "..............CCCCC..............",
+  "..............CCCCC..............",
+  "...S..........CCCCC..........S...",
+  ".S.S.S........CCCCC........S.S.S.",
+  "..SSS.........CCCCC.........SSS..",
+  "SSSSSSS.......CCCCC.......SSSSSSS",
+  "..SSS.........CCCCC.........SSS..",
+  ".S.S.S........CCCCC........S.S.S.",
+  "...S..........CCCCC..........S...",
+  "..............CCCCC..............",
+  "..............CCCCC..............",
+  "..............CCCCC..............",
+  "............CCCSCCCCC............",
+  ".............CCCCCCC.............",
 ];
 
 function KnitCandle() {
@@ -98,7 +101,7 @@ function KnitCandle() {
           if (character === "F") {
             const wave = (Math.sin(seconds * 3.4 + rowIndex * 0.85) + 1) / 2;
 
-            ctx!.globalAlpha = 0.24 + 0.76 * Math.pow(wave, 1.5);
+            ctx!.globalAlpha = 0.5 + 0.5 * Math.pow(wave, 1.5);
           }
 
           ctx!.translate(x, y);

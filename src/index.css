@@ -1,11 +1,19 @@
 @import url("https://use.typekit.net/oap2uzc.css");
 
 :root {
-  --color-background: #212a10;
-  --color-stitch: #3b4524;
-  --color-particle: #977c99;
+  /* --color-background: #c5c5c5;
+  --color-stitch: #aeaeae;
+  --color-particle: #96a3a1;
+  --color-heading: #e5fa65;
+  --color-candle: #e5fa65;
+  --color-flame: #e5fa65; */
+
+  /* Burgundy color alternative */
+  --color-background: #461524;
+  --color-stitch: #652638;
+  --color-particle: #98405f;
   --color-heading: #ffaeee;
-  --color-candle: #cbecc6;
+  --color-candle: #caffc2;
   --color-flame: #ffaeee;
 
   --font-display: "brillante-vf", sans-serif;
