@@ -43,21 +43,31 @@ function KnitCandle() {
     canvas.height = (rows - 1) * STEP_Y + 20 * STITCH_SCALE;
 
     function positionCandle() {
-      const parent = canvas!.parentElement;
-      if (!parent) return;
+      const scene = canvas!.closest(".knit-scene");
+      if (!scene) return;
 
-      const centerX = (parent.clientWidth - canvas!.width) / 2;
-      const targetY = (parent.clientHeight - canvas!.height) / 5;
+      canvas!.style.transform = "none";
 
-      const x = Math.round(centerX / STEP_X) * STEP_X;
-      const y = Math.round(targetY / STEP_Y) * STEP_Y;
+      const canvasRect = canvas!.getBoundingClientRect();
+      const sceneRect = scene.getBoundingClientRect();
 
-      canvas!.style.left = `${x}px`;
-      canvas!.style.top = `${y}px`;
+      const x = canvasRect.left - sceneRect.left;
+      const y = canvasRect.top - sceneRect.top;
+
+      const offsetX = Math.round(x / STEP_X) * STEP_X - x;
+      const offsetY = Math.round(y / STEP_Y) * STEP_Y - y;
+
+      canvas!.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
     }
 
     positionCandle();
     window.addEventListener("resize", positionCandle);
+
+    const resizeObserver = new ResizeObserver(positionCandle);
+
+    if (canvas.parentElement) {
+      resizeObserver.observe(canvas.parentElement);
+    }
 
     const candleColor = getComputedStyle(document.documentElement)
       .getPropertyValue("--color-candle")
@@ -67,29 +77,50 @@ function KnitCandle() {
       .getPropertyValue("--color-flame")
       .trim();
 
-    CANDLE_PATTERN.forEach((row, rowIndex) => {
-      row.split("").forEach((character, columnIndex) => {
-        if (character === ".") return;
+    let animationId: number;
 
-        const x = columnIndex * STEP_X;
-        const y = rowIndex * STEP_Y;
+    function animate(timestamp: number) {
+      const seconds = timestamp / 1000;
 
-        ctx.fillStyle = character === "F" ? flameColor : candleColor;
+      ctx!.clearRect(0, 0, canvas!.width, canvas!.height);
 
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(STITCH_SCALE, STITCH_SCALE);
-        drawStitch(ctx, 0, 0);
-        ctx.restore();
+      CANDLE_PATTERN.forEach((row, rowIndex) => {
+        row.split("").forEach((character, columnIndex) => {
+          if (character === ".") return;
+
+          const x = columnIndex * STEP_X;
+          const y = rowIndex * STEP_Y;
+
+          ctx!.save();
+
+          ctx!.fillStyle = character === "F" ? flameColor : candleColor;
+
+          if (character === "F") {
+            const wave = (Math.sin(seconds * 3.4 + rowIndex * 0.85) + 1) / 2;
+
+            ctx!.globalAlpha = 0.24 + 0.76 * Math.pow(wave, 1.5);
+          }
+
+          ctx!.translate(x, y);
+          ctx!.scale(STITCH_SCALE, STITCH_SCALE);
+          drawStitch(ctx!, 0, 0);
+          ctx!.restore();
+        });
       });
-    });
+
+      animationId = requestAnimationFrame(animate);
+    }
+
+    animationId = requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener("resize", positionCandle);
+      resizeObserver.disconnect();
+      cancelAnimationFrame(animationId);
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="knit-candle" />;
+  return <canvas ref={canvasRef} className="knit-candle" aria-hidden="true" />;
 }
 
 export default KnitCandle;
