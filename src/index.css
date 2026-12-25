@@ -1,0 +1,18 @@
+:root {
+  --color-background: #212a10;
+  --color-stitch: #3b4524;
+  --color-particle: #977c99;
+  --color-heading: #ffaeee;
+  --color-candle: #cbecc6;
+  --color-flame: #ffaeee;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
